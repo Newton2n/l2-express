@@ -9,8 +9,9 @@ dotenv.config({
 const config = {
   connection_string: process.env.CONNECTION_STRING as string,
   port: process.env.PORT,
+  jwt_key: process.env.SECRET_KEY ,
 };
 
-console.log(config)
+console.log(config);
 
 export default config;
