@@ -7,7 +7,7 @@ export const loginController = async (req: Request, res: Response) => {
 
     res.status(200).json({
       success: true,
-      message: "User get successfull",
+      message: "User get successful",
       res: response,
     });
   } catch (error: any) {

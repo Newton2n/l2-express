@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { loginController } from "./login-controller";
 
-export const loginRoute = Router();
+export const authRoute = Router();
 
 
-loginRoute.post("/",loginController,)
+authRoute.post("/",loginController,)
