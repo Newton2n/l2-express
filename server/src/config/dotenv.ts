@@ -12,6 +12,5 @@ const config = {
   jwt_key: process.env.SECRET_KEY ,
 };
 
-console.log(config);
 
 export default config;

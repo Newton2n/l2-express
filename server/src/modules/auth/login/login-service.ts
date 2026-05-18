@@ -1,7 +1,7 @@
-import { pool } from "../../db/index";
+import { pool } from "../../../db/index";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import config from "../../config/dotenv";
+import config from "../../../config/dotenv";
 export const loginIntoDb = async (payload: {
   email: string;
   password: string;
@@ -38,10 +38,7 @@ export const loginIntoDb = async (payload: {
     expiresIn: "1h",
   });
 
-  //   console.log("access token by jwt", accessToken, { expiresIn: "1h" });
-
-  //   console.log("check email is exist", checkEmailQuery.rows[0]);
-  //   console.log("password check ", checkPass);
+  
 
   return { accessToken };
 };

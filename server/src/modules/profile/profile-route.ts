@@ -1,7 +1,14 @@
 import { Router } from "express";
-import { createProfile } from "./profile-controller";
+import {
+  createProfile,
+  deleteProfile,
+  getProfile,
+  updateProfile,
+} from "./profile-controller";
 
-export const profileRoute = Router() ;
+export const profileRoute = Router();
 
-
-profileRoute.post("/",createProfile)
+profileRoute.get("/:id", getProfile);
+profileRoute.post("/:id", createProfile);
+profileRoute.patch("/:id", updateProfile);
+profileRoute.delete("/:id", deleteProfile);

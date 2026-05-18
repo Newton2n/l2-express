@@ -3,7 +3,8 @@ import { type IUser } from "./user-interface";
 import bcrypt from "bcryptjs";
 
 //create user into users table into db
-export const createUserIntoDb = async (payload: IUser) => {
+export const 
+createUserIntoDb = async (payload: IUser) => {
   const { name, email, password, age } = payload;
 
   const hashPassword = await bcrypt.hash(password, 10);
@@ -16,6 +17,10 @@ export const createUserIntoDb = async (payload: IUser) => {
     `,
     [name, email, hashPassword, age],
   );
+
+  if (result.rows.length === 0) {
+    throw new Error("Can not create user");
+  }
 
   delete result.rows[0].password; // * remove password before returning
 
@@ -40,6 +45,11 @@ export const getSingleUserFromDb = async (id: string) => {
     `,
     [id],
   );
+
+  if (response.rows.length === 0) {
+    throw new Error("Invalid credential");
+  }
+
   delete response.rows[0].password; // * remove password before returning
   return response;
 };
@@ -64,6 +74,10 @@ export const updateUserIntoDb = async (payload: Partial<IUser>, id: string) => {
     `,
     [name, email, hashedPassword, age, id],
   );
+  if (response.rows.length === 0) {
+    throw new Error("Could not update credential");
+  }
+
   delete response.rows[0].password;
   return response;
 };
