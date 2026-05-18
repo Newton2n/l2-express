@@ -13,7 +13,7 @@ export const createProfile = async (req: Request, res: Response) => {
     const response = await createProfileIntoDd({ user_id, ...req.body });
     res.status(200).json({
       success: true,
-      response:response,
+      response: response,
       message: "Profile updated successfully",
     });
   } catch (error: any) {
@@ -50,7 +50,7 @@ export const deleteProfile = async (req: Request, res: Response) => {
     const response = await deleteProfileIntoDb({ user_id, ...req.body });
     res.status(200).json({
       success: true,
-      message: "Profile deleted successful",
+      message: "Profile deleted successfully",
       res: response,
     });
   } catch (error: any) {

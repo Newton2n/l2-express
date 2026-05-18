@@ -59,6 +59,7 @@ export const updateProfileIntoDb = async (payload: Partial<Profile>) => {
     throw new Error("Profile does not exist");
   }
 
+  return updateProfile.rows[0]
   
 };
 
