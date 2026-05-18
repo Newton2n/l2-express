@@ -9,8 +9,7 @@ import {
 //create profile
 export const createProfile = async (req: Request, res: Response) => {
   try {
-    const { id: user_id } = req.params;
-    const response = await createProfileIntoDd({ user_id, ...req.body });
+    const response = await createProfileIntoDd(req.body );
     res.status(200).json({
       success: true,
       response: response,

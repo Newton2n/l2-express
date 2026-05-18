@@ -9,6 +9,6 @@ import {
 export const profileRoute = Router();
 
 profileRoute.get("/:id", getProfile);
-profileRoute.post("/:id", createProfile);
+profileRoute.post("/", createProfile);
 profileRoute.patch("/", updateProfile);
 profileRoute.delete("/:id", deleteProfile);
