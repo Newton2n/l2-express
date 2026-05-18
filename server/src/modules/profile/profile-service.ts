@@ -2,7 +2,6 @@ import { pool } from "../../db";
 import { type Profile } from "./profile-interface";
 import { checkPassword } from "../shared/check-password";
 
-
 //create profile into db
 export const createProfileIntoDd = async (payload: Profile) => {
   const { user_id, bio, phone, gender } = payload;
@@ -16,7 +15,7 @@ export const createProfileIntoDd = async (payload: Profile) => {
   );
 
   if (checkUser.rows.length === 0) {
-    throw new Error("Invalid credential");
+    throw new Error("Profile not found");
   }
 
   const createProfileResponse = await pool.query(
@@ -30,7 +29,6 @@ export const createProfileIntoDd = async (payload: Profile) => {
 
   return createProfileResponse.rows[0];
 };
-
 
 //update profile info into db
 export const updateProfileIntoDb = async (payload: Partial<Profile>) => {
@@ -57,15 +55,12 @@ export const updateProfileIntoDb = async (payload: Partial<Profile>) => {
     [bio, phone, gender, user_id],
   );
 
-
   if (!updateProfile.rows[0]) {
-    throw new Error("Profile has not created yet");
+    throw new Error("Profile does not exist");
   }
 
-  return updateProfile.rows[0];
+  
 };
-
-
 
 // delete profile from db
 export const deleteProfileIntoDb = async (payload: {
@@ -88,14 +83,12 @@ export const deleteProfileIntoDb = async (payload: {
     [user_id],
   );
 
-
   if (deleteProfile?.rowCount === 0) {
-    throw new Error("invalid credential");
+    throw new Error("Profile not found");
   }
 
   return deleteProfile?.rows[0];
 };
-
 
 //get profile info from db
 export const getProfileFromDb = async (userId: string) => {

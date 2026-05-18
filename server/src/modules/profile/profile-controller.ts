@@ -13,8 +13,8 @@ export const createProfile = async (req: Request, res: Response) => {
     const response = await createProfileIntoDd({ user_id, ...req.body });
     res.status(200).json({
       success: true,
-      message: "User get successful",
-      res: response,
+      response:response,
+      message: "Profile updated successfully",
     });
   } catch (error: any) {
     res.status(404).json({
@@ -28,8 +28,7 @@ export const createProfile = async (req: Request, res: Response) => {
 //update profile
 export const updateProfile = async (req: Request, res: Response) => {
   try {
-    const { id: user_id } = req.params;
-    const response = await updateProfileIntoDb({ user_id, ...req.body });
+    const response = await updateProfileIntoDb(req.body);
     res.status(200).json({
       success: true,
       message: "User updated successful",
@@ -44,7 +43,6 @@ export const updateProfile = async (req: Request, res: Response) => {
   }
 };
 
-
 //delete profile
 export const deleteProfile = async (req: Request, res: Response) => {
   try {
@@ -52,7 +50,7 @@ export const deleteProfile = async (req: Request, res: Response) => {
     const response = await deleteProfileIntoDb({ user_id, ...req.body });
     res.status(200).json({
       success: true,
-      message: "User deleted successful",
+      message: "Profile deleted successful",
       res: response,
     });
   } catch (error: any) {
@@ -63,7 +61,6 @@ export const deleteProfile = async (req: Request, res: Response) => {
     });
   }
 };
-
 
 //get Profile
 export const getProfile = async (req: Request, res: Response) => {

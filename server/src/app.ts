@@ -10,7 +10,7 @@ import { profileRoute } from "./modules/profile/profile-route";
 
 app.use(express.json());
 app.use(express.text());
-app.use(express.urlencoded());
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({

@@ -6,7 +6,7 @@ export const checkPassword = async (payload: {
   email: string;
   password: string;
 }): Promise<boolean> => {
-  const { user_id, email, password } = payload;
+  const { user_id, password } = payload;
   const getUserInfo = await pool.query(
     `SELECT * FROM users
     WHERE  id =$1

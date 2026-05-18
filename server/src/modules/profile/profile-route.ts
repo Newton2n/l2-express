@@ -10,5 +10,5 @@ export const profileRoute = Router();
 
 profileRoute.get("/:id", getProfile);
 profileRoute.post("/:id", createProfile);
-profileRoute.patch("/:id", updateProfile);
+profileRoute.patch("/", updateProfile);
 profileRoute.delete("/:id", deleteProfile);

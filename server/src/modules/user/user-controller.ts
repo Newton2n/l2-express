@@ -25,7 +25,7 @@ export const createUser = async (req: Request, res: Response) => {
 export const getAllUser = async (req: Request, res: Response) => {
   try {
     const response = await getAllUserFromDb();
-    res.status(202).json({
+    res.status(200).json({
       success: true,
       message: "Data retrieve successfully",
       data: response.rows,

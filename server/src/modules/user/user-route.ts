@@ -20,5 +20,5 @@ userRoute.get("/:id", getSingleUser);
 // update user
 userRoute.patch("/:id", updateUser);
 
-//delete user]
+//delete user
 userRoute.delete("/:id", deleteUser);
