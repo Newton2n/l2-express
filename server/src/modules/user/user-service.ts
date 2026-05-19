@@ -3,19 +3,18 @@ import { type IUser } from "./user-interface";
 import bcrypt from "bcryptjs";
 
 //create user into users table into db
-export const 
-createUserIntoDb = async (payload: IUser) => {
-  const { name, email, password, age } = payload;
+export const createUserIntoDb = async (payload: IUser) => {
+  const { name, email, password, age ,role} = payload;
 
   const hashPassword = await bcrypt.hash(password, 10);
 
   const result = await pool.query(
     `
-    INSERT INTO users (name,email,password,age)
-    VALUES($1,$2,$3,$4)
+    INSERT INTO users (name,email,password,age,role)
+    VALUES($1,$2,$3,$4,COALESCE($5,'user'))
     RETURNING *
     `,
-    [name, email, hashPassword, age],
+    [name, email, hashPassword, age,role],
   );
 
   if (result.rows.length === 0) {

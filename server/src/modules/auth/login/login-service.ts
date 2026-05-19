@@ -29,17 +29,16 @@ export const loginIntoDb = async (payload: {
   }
 
   const jwtPayload = {
-    id :user?.id,
+    id: user?.id,
     name: user?.name,
     email: user?.email,
     age: user?.age,
+    role: user?.role,
     isActive: user.is_active,
   };
   const accessToken = jwt.sign(jwtPayload, config.jwt_key as string, {
     expiresIn: "1h",
   });
-
-  
 
   return { accessToken };
 };

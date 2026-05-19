@@ -23,6 +23,8 @@ export const createUser = async (req: Request, res: Response) => {
 
 //get all user
 export const getAllUser = async (req: Request, res: Response) => {
+
+  console.log("user object ",req.user)
   try {
     const response = await getAllUserFromDb();
     res.status(200).json({
